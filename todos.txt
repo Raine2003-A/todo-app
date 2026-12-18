@@ -1,10 +1,5 @@
-clean
-laundry
-read
-play
-mow lawn
-jog
-drive
-interview prep
-buy milk
-master python
+clean sisters room
+
+cook good food
+laundry old clothes
+study
