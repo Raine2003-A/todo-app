@@ -24,10 +24,13 @@ window = sg.Window('My To-Do App',
                    font=('Helvetica',20))
 while True:
     event, values = window.read(timeout=500)
+
+    if event == sg.WIN_CLOSED or event == 'Exit':
+        break
+
     window["clock"].update(value=time.strftime("%b %d, %Y  %H:%M:%S"))
     print(1, event)
     print(2, values)
-    print(3, values['todo'])
     match event:
         case 'Add':
             todos = functions.get_todos()
@@ -37,11 +40,15 @@ while True:
             window['todos'].update(values=todos)
         case 'Edit':
             try:
-                todo_to_edit = values['todos'][0]
-                new_todo = values['todo'] + "\n"
+                todo_to_edit = values['todos'][0].strip()
+                new_todo = values['todo'].strip()
+
                 todos =functions.get_todos()
+                #remove newline for comparison
+                todos=[todo.strip() for todo in todos]
                 index = todos.index(todo_to_edit)
                 todos[index] = new_todo
+                todos=[todo+"\n" for todo in todos]
                 functions.write_todos(todos)
                 window['todos'].update(values=todos)
             except IndexError:
@@ -56,11 +63,7 @@ while True:
                 window['todo'].update(value='')
             except IndexError:
                 sg.popup("Please select an item first.", font =("Helvetics",20))
-        case 'Exit':
-            break
         case 'todos':
             window['todo'].update(value=values['todos'][0])
-        case sg.WIN_CLOSED:
-            break
 
 window.close()
